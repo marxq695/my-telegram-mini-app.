@@ -148,3 +148,13 @@ document.getElementById("publish-post").addEventListener("click", function () {
     addPost(null);
   }
 });
+// Open Video page
+document.querySelectorAll(".bottom-nav button")[3]
+  .addEventListener("click", function () {
+    document.querySelector(".stories-section").hidden = true;
+    document.querySelector(".feed").hidden = true;
+    document.getElementById("search-page").hidden = true;
+    document.getElementById("profile-page").hidden = true;
+    document.getElementById("create-page").hidden = true;
+    document.getElementById("video-page").hidden = false;
+  });
