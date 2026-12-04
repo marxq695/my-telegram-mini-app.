@@ -41,6 +41,7 @@ document.getElementById("search-nav").addEventListener("click", function () {
   document.querySelector(".stories-section").hidden = true;
   document.querySelector(".feed").hidden = true;
   document.getElementById("search-page").hidden = false;
+document.getElementById("create-page").hidden = true;
 });
 
 // Return to Home
@@ -63,7 +64,7 @@ searchBox.addEventListener("input", function () {
   });
 
   searchResults.innerHTML = matches.length
-    ? matches.map(user => `<p class="search-result">@${user}</p>`).join("")
+    ? matches.m1stap(user => `<p class="search-result">@${user}</p>`).join("")
     : "<p>No users found.</p>";
 });
 // Open Profile page
@@ -72,15 +73,16 @@ document.getElementById("profile-nav").addEventListener("click", function () {
   document.querySelector(".feed").hidden = true;
   document.getElementById("search-page").hidden = true;
   document.getElementById("profile-page").hidden = false;
+document.getElementById("create-page").hidden = true;
 });
-
 // Return to Home
 document.querySelector(".bottom-nav button").addEventListener("click", function () {
-  document.querySelector(".stories-section").hidden = false;
+  document.querySelector(".stories-section").hidden = false
   document.querySelector(".feed").hidden = false;
   document.getElementById("search-page").hidden = true;
   document.getElementById("profile-page").hidden = true;
 });
+
 // Open Create Post page
 document.getElementById("create-nav").addEventListener("click", function () {
   document.querySelector(".stories-section").hidden = true;
