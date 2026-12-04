@@ -1,4 +1,4 @@
-8
+
 document.addEventListener("DOMContentLoaded", function () {
 
   // Connect to Telegram
@@ -158,3 +158,14 @@ document.querySelectorAll(".bottom-nav button")[3]
     document.getElementById("create-page").hidden = true;
     document.getElementById("video-page").hidden = false;
   });
+// Edit profile bio
+document.getElementById("edit-profile").addEventListener("click", function () {
+  const bio = document.querySelector(".profile-bio p");
+
+  const newBio = prompt("Write your new profile bio:", bio.textContent);
+
+  if (newBio !== null && newBio.trim() !== "") {
+    bio.textContent = newBio.trim();
+    alert("Profile updated!");
+  }
+});
