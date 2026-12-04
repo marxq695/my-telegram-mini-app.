@@ -236,3 +236,30 @@ button {
   border-radius: 8px;
   font-size: 16px;
 }
+#video-page {
+  padding: 20px 12px;
+  background: white;
+  min-height: 75vh;
+}
+
+#video-page h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.video-card {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+}
+
+.video-card video {
+  width: 100%;
+  min-height: 220px;
+  background: black;
+  border-radius: 10px;
+}
+
+.video-card p {
+  margin-top: 8px;
+}
