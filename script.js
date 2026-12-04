@@ -1,4 +1,4 @@
-
+8
 document.addEventListener("DOMContentLoaded", function () {
 
   // Connect to Telegram
@@ -91,3 +91,60 @@ document.getElementById("create-nav").addEventListener("click", function () {
   document.getElementById("profile-page").hidden = true;
   document.getElementById("create-page").hidden = false;
 });window.scrollTo(0, 0);
+// Publish a new post
+document.getElementById("publish-post").addEventListener("click", function () {
+  const caption = document.getElementById("post-caption").value.trim();
+  const imageInput = document.getElementById("post-image");
+  const file = imageInput.files[0];
+
+  if (!caption && !file) {
+    alert("Please write something or select a photo.");
+    return;
+  }
+
+  function addPost(imageURL) {
+    const post = document.createElement("div");
+    post.className = "post";
+
+    const username = document.createElement("h3");
+    username.textContent = "@marxq";
+    post.appendChild(username);
+
+    if (imageURL) {
+      const image = document.createElement("img");
+      image.src = imageURL;
+      image.style.width = "100%";
+      post.appendChild(image);
+    }
+
+    if (caption) {
+      const text = document.createElement("p");
+      text.textContent = caption;
+      post.appendChild(text);
+    }
+
+    document.querySelector(".feed").prepend(post);
+
+    document.getElementById("post-caption").value = "";
+    imageInput.value = "";
+
+    document.querySelector(".stories-section").hidden = false;
+    document.querySelector(".feed").hidden = false;
+    document.getElementById("search-page").hidden = true;
+    document.getElementById("profile-page").hidden = true;
+    document.getElementById("create-page").hidden = true;
+
+    window.scrollTo(0, 0);
+    alert("Your post has been published!");
+  }
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      addPost(reader.result);
+    };
+    reader.readAsDataURL(file);
+  } else {
+    addPost(null);
+  }
+});
