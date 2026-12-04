@@ -263,3 +263,61 @@ button {
 .video-card p {
   margin-top: 8px;
 }
+#profile-page {
+  padding: 25px 15px;
+  background: white;
+  min-height: 75vh;
+}
+
+.profile-header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.profile-picture {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  margin: auto;
+}
+
+.profile-header h2 {
+  margin-top: 12px;
+}
+
+.profile-header button {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #eee;
+  margin-top: 12px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.profile-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-bio {
+  padding: 20px 5px;
+}
+
+.profile-posts {
+  padding: 15px 5px;
+}
