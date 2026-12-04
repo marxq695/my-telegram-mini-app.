@@ -1,0 +1,38 @@
+
+body {
+  margin: 0;
+  background: #101827;
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app {
+  background: #1e293b;
+  padding: 35px 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 80%;
+  max-width: 350px;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+p {
+  color: #cbd5e1;
+}
+
+button {
+  background: #229ED9;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
