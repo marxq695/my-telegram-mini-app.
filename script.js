@@ -36,3 +36,16 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 });
+// Open Search page
+document.getElementById("search-nav").addEventListener("click", function () {
+  document.querySelector(".stories-section").hidden = true;
+  document.querySelector(".feed").hidden = true;
+  document.getElementById("search-page").hidden = false;
+});
+
+// Return to Home
+document.querySelector(".bottom-nav button").addEventListener("click", function () {
+  document.querySelector(".stories-section").hidden = false;
+  document.querySelector(".feed").hidden = false;
+  document.getElementById("search-page").hidden = true;
+});
