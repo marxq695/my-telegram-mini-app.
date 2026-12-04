@@ -186,3 +186,20 @@ button {
     border-right: 1px solid #eeeeee;
   }
 }
+.search-page {
+  padding: 20px 15px;
+}
+
+#user-search {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin: 15px 0;
+  font-size: 16px;
+}
+
+.search-result {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
