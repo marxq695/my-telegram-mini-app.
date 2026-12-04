@@ -203,3 +203,36 @@ button {
   padding: 12px;
   border-bottom: 1px solid #eee;
 }
+#create-page {
+  padding: 25px 15px;
+  background: white;
+  min-height: 70vh;
+}
+
+#create-page h2 {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+#post-caption {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+#post-image {
+  display: block;
+  margin: 15px 0;
+}
+
+#publish-post {
+  background: #0095f6;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+}
