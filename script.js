@@ -90,4 +90,4 @@ document.getElementById("create-nav").addEventListener("click", function () {
   document.getElementById("search-page").hidden = true;
   document.getElementById("profile-page").hidden = true;
   document.getElementById("create-page").hidden = false;
-});
+});window.scrollTo(0, 0);
