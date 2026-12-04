@@ -81,3 +81,11 @@ document.querySelector(".bottom-nav button").addEventListener("click", function 
   document.getElementById("search-page").hidden = true;
   document.getElementById("profile-page").hidden = true;
 });
+// Open Create Post page
+document.getElementById("create-nav").addEventListener("click", function () {
+  document.querySelector(".stories-section").hidden = true;
+  document.querySelector(".feed").hidden = true;
+  document.getElementById("search-page").hidden = true;
+  document.getElementById("profile-page").hidden = true;
+  document.getElementById("create-page").hidden = false;
+});
