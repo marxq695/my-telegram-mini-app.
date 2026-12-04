@@ -1,11 +1,106 @@
-<link rel="stylesheet" href="style.css">
-<div class="app">
-  <h1>Welcome 👋</h1>
-  <p>Your new platform starts here.</p>
-  <button onclick="welcome()">Get Started</button>
-  <p id="message"></p>
-</div>
 
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="script.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARXQ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <header class="top-bar">
+    <h1>MARXQ</h1>
+    <div class="header-icons">
+      <button aria-label="Notifications">♡</button>
+      <button aria-label="Messages">✉</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stories-section">
+      <h2>Stories</h2>
+      <div class="stories">
+        <div class="story">
+          <div class="story-circle">+</div>
+          <span>Your story</span>
+        </div>
+        <div class="story">
+          <div class="story-circle">M</div>
+          <span>Max</span>
+        </div>
+        <div class="story">
+          <div class="story-circle">J</div>
+          <span>John</span>
+        </div>
+        <div class="story">
+          <div class="story-circle">A</div>
+          <span>Alex</span>
+        </div>
+        <div class="story">
+          <div class="story-circle">S</div>
+          <span>Sarah</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="feed">
+      <h2>For you</h2>
+
+      <article class="post">
+        <div class="post-user">
+          <div class="avatar">M</div>
+          <strong>marxq</strong>
+        </div>
+
+        <div class="post-image">
+          <span>Your post image will appear here</span>
+        </div>
+
+        <div class="post-actions">
+          <button class="like-button" aria-label="Like post">♡</button>
+          <button aria-label="Comment">♧</button>
+          <button aria-label="Share">➤</button>
+        </div>
+
+        <p><strong class="like-count">0 likes</strong></p>
+        <p><strong>marxq</strong> Welcome to MARXQ! This is where everyone connects.</p>
+        <p class="comments">View all comments</p>
+      </article>
+
+      <article class="post">
+        <div class="post-user">
+          <div class="avatar">J</div>
+          <strong>john</strong>
+        </div>
+
+        <div class="post-image">
+          <span>Photo posts will appear here</span>
+        </div>
+
+        <div class="post-actions">
+          <button class="like-button" aria-label="Like post">♡</button>
+          <button aria-label="Comment">♧</button>
+          <button aria-label="Share">➤</button>
+        </div>
+
+        <p><strong class="like-count">0 likes</strong></p>
+        <p><strong>john</strong> Hello everyone 👋</p>
+        <p class="comments">View all comments</p>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button aria-label="Home">⌂</button>
+    <button aria-label="Search">⌕</button>
+    <button aria-label="Create post">＋</button>
+    <button aria-label="Reels">▷</button>
+    <button aria-label="Profile">◉</button>
+  </nav>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
