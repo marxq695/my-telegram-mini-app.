@@ -49,3 +49,20 @@ document.querySelector(".bottom-nav button").addEventListener("click", function 
   document.querySelector(".feed").hidden = false;
   document.getElementById("search-page").hidden = true;
 });
+// Search sample users
+const searchBox = document.getElementById("user-search");
+const searchResults = document.getElementById("search-results");
+
+const users = ["marxq", "john", "alex", "sarah"];
+
+searchBox.addEventListener("input", function () {
+  const searchText = searchBox.value.toLowerCase();
+
+  const matches = users.filter(function (user) {
+    return user.includes(searchText);
+  });
+
+  searchResults.innerHTML = matches.length
+    ? matches.map(user => `<p class="search-result">@${user}</p>`).join("")
+    : "<p>No users found.</p>";
+});
