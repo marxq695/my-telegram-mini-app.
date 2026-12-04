@@ -1,38 +1,188 @@
 
-body {
+* {
   margin: 0;
-  background: #101827;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   font-family: Arial, sans-serif;
-  color: white;
+  background: #ffffff;
+  color: #171717;
+  padding-bottom: 75px;
+}
+
+.top-bar {
+  height: 60px;
+  padding: 0 16px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  justify-content: space-between;
+  border-bottom: 1px solid #eeeeee;
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  z-index: 10;
 }
 
-.app {
-  background: #1e293b;
-  padding: 35px 25px;
-  border-radius: 20px;
-  text-align: center;
-  width: 80%;
-  max-width: 350px;
+.top-bar h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
-h1 {
-  font-size: 30px;
-}
-
-p {
-  color: #cbd5e1;
+.header-icons {
+  display: flex;
+  gap: 20px;
 }
 
 button {
-  background: #229ED9;
-  color: white;
   border: none;
-  padding: 14px 25px;
-  border-radius: 10px;
-  font-size: 16px;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
+}
+
+.header-icons button {
+  font-size: 27px;
+}
+
+.stories-section {
+  padding: 17px 12px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.stories-section h2,
+.feed h2 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.stories {
+  display: flex;
+  gap: 17px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stories::-webkit-scrollbar {
+  display: none;
+}
+
+.story {
+  min-width: 62px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.story-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff8a00, #e1306c, #833ab4);
+  border: 3px solid white;
+  outline: 2px solid #d62976;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.feed {
+  padding-top: 17px;
+}
+
+.feed h2 {
+  padding: 0 15px;
+}
+
+.post {
+  margin-bottom: 22px;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  font-size: 14px;
+}
+
+.avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #833ab4, #e1306c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.post-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #eeeeee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #888888;
+  font-size: 14px;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 10px 13px 5px;
+}
+
+.post-actions button {
+  font-size: 27px;
+}
+
+.like-button.liked {
+  color: #ed254e;
+}
+
+.post p {
+  padding: 3px 13px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.post .comments {
+  color: #888888;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 62px;
+  background: #ffffff;
+  border-top: 1px solid #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 20;
+}
+
+.bottom-nav button {
+  font-size: 27px;
+  padding: 8px;
+}
+
+@media (min-width: 600px) {
+  body {
+    max-width: 480px;
+    margin: auto;
+    border-left: 1px solid #eeeeee;
+    border-right: 1px solid #eeeeee;
+  }
 }
