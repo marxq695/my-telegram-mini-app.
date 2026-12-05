@@ -33,10 +33,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelectorAll(".bottom-nav button");
 
   function showPage(page) {
-
-    const stories =
-      document.querySelector(".stories-section");
-
+    const stories = document.querySelector(".stories-section");
     const feed = document.querySelector(".feed");
 
     const pages = [
@@ -57,40 +54,23 @@ document.addEventListener("DOMContentLoaded", async function () {
     window.scrollTo(0, 0);
   }
 
-  if (navButtons[0]) {
-    navButtons[0].onclick = () => showPage("home");
-  }
-
-  if (navButtons[1]) {
-    navButtons[1].onclick = () => showPage("search-page");
-  }
-
-  if (navButtons[2]) {
-    navButtons[2].onclick = () => showPage("create-page");
-  }
-
-  if (navButtons[3]) {
-    navButtons[3].onclick = () => showPage("video-page");
-  }
-
-  if (navButtons[4]) {
-    navButtons[4].onclick = () => showPage("profile-page");
-  }
+  if (navButtons[0]) navButtons[0].onclick = () => showPage("home");
+  if (navButtons[1]) navButtons[1].onclick = () => showPage("search-page");
+  if (navButtons[2]) navButtons[2].onclick = () => showPage("create-page");
+  if (navButtons[3]) navButtons[3].onclick = () => showPage("video-page");
+  if (navButtons[4]) navButtons[4].onclick = () => showPage("profile-page");
 
   // =================================
   // 4. SEARCH USERS
   // =================================
 
   const searchBox = document.getElementById("user-search");
-  const searchResults =
-    document.getElementById("search-results");
+  const searchResults = document.getElementById("search-results");
 
   const users = ["marxq", "john", "alex", "sarah"];
 
   if (searchBox && searchResults) {
-
     searchBox.addEventListener("input", function () {
-
       const searchText = searchBox.value.toLowerCase();
 
       const matches = users.filter(user =>
@@ -99,8 +79,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       searchResults.innerHTML = matches.length
         ? matches.map(user =>
-            "<p class='search-result'>@" +
-            user + "</p>"
+            "<p class='search-result'>@" + user + "</p>"
           ).join("")
         : "<p>No users found.</p>";
     });
@@ -111,7 +90,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =================================
 
   function createPost(postData) {
-
     const post = document.createElement("article");
     post.className = "post";
     post.dataset.postId = postData.id;
@@ -121,32 +99,25 @@ document.addEventListener("DOMContentLoaded", async function () {
     post.appendChild(username);
 
     if (postData.video_url) {
-
       let media;
 
       if (postData.media_type === "video") {
-
         media = document.createElement("video");
         media.controls = true;
         media.playsInline = true;
-
       } else {
-
         media = document.createElement("img");
         media.alt = "MARXQ post";
       }
 
       media.src = postData.video_url;
       media.style.width = "100%";
-
       post.appendChild(media);
     }
 
     if (postData.caption) {
-
       const caption = document.createElement("p");
       caption.textContent = postData.caption;
-
       post.appendChild(caption);
     }
 
@@ -162,7 +133,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     ) === "true";
 
     likeButton.textContent = liked ? "♥" : "♡";
-
     if (liked) likeButton.classList.add("liked");
 
     const commentButton = document.createElement("button");
@@ -176,12 +146,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     actions.appendChild(likeButton);
     actions.appendChild(commentButton);
     actions.appendChild(shareButton);
-
     post.appendChild(actions);
 
     const likes = document.createElement("p");
     const likeCount = document.createElement("strong");
-
     likeCount.className = "like-count";
 
     const totalLikes = postData.likes_count || 0;
@@ -200,28 +168,21 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =================================
 
   function displayPost(postData) {
-
     const feed = document.querySelector(".feed");
-
     if (!feed) return;
 
     const post = createPost(postData);
-
     feed.appendChild(post);
 
-    const profileGrid =
-      document.getElementById("my-posts-grid");
+    const profileGrid = document.getElementById("my-posts-grid");
 
     if (profileGrid) {
-
       profileGrid.prepend(post.cloneNode(true));
 
-      const postCount =
-        document.getElementById("post-count");
+      const postCount = document.getElementById("post-count");
 
       if (postCount) {
-        postCount.textContent =
-          profileGrid.children.length;
+        postCount.textContent = profileGrid.children.length;
       }
     }
   }
@@ -231,15 +192,12 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =================================
 
   async function loadPosts() {
-
     const feed = document.querySelector(".feed");
-
     if (!feed) return;
 
     feed.innerHTML = "";
 
-    const profileGrid =
-      document.getElementById("my-posts-grid");
+    const profileGrid = document.getElementById("my-posts-grid");
 
     if (profileGrid) {
       profileGrid.innerHTML = "";
@@ -251,7 +209,6 @@ document.addEventListener("DOMContentLoaded", async function () {
       .order("created_at", { ascending: false });
 
     if (error) {
-
       console.error("Could not load posts:", error);
       alert("Could not load posts. Please refresh.");
       return;
@@ -264,18 +221,12 @@ document.addEventListener("DOMContentLoaded", async function () {
   // 8. PUBLISH AND UPLOAD POSTS
   // =================================
 
-  const publishButton =
-    document.getElementById("publish-post");
+  const publishButton = document.getElementById("publish-post");
 
   if (publishButton) {
-
     publishButton.addEventListener("click", async function () {
-
-      const captionInput =
-        document.getElementById("post-caption");
-
-      const imageInput =
-        document.getElementById("post-image");
+      const captionInput = document.getElementById("post-caption");
+      const imageInput = document.getElementById("post-image");
 
       const caption = captionInput.value.trim();
       const file = imageInput.files[0];
@@ -293,11 +244,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       let uploadedPath = null;
 
       try {
-
-        // Upload media to Supabase Storage
-
         if (file) {
-
           const safeName = file.name.replace(
             /[^a-zA-Z0-9._-]/g,
             "_"
@@ -310,7 +257,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
           const { data: uploadData, error: uploadError } =
             await db.storage
-              .from("videos")
+              .from("Videos")
               .upload(fileName, file, {
                 cacheControl: "3600",
                 upsert: false,
@@ -322,7 +269,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           uploadedPath = uploadData.path;
 
           const { data: urlData } = db.storage
-            .from("videos")
+            .from("Videos")
             .getPublicUrl(uploadedPath);
 
           mediaURL = urlData.publicUrl;
@@ -331,8 +278,6 @@ document.addEventListener("DOMContentLoaded", async function () {
             ? "video"
             : "image";
         }
-
-        // Save post information in database
 
         const { data: savedPost, error: postError } =
           await db
@@ -347,17 +292,14 @@ document.addEventListener("DOMContentLoaded", async function () {
             .single();
 
         if (postError) {
-
           if (uploadedPath) {
             await db.storage
-              .from("videos")
+              .from("Videos")
               .remove([uploadedPath]);
           }
 
           throw postError;
         }
-
-        // Display the saved post
 
         displayPost(savedPost);
 
@@ -369,7 +311,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         alert("Your post has been published!");
 
       } catch (error) {
-
         console.error("Publishing error:", error);
 
         alert(
@@ -378,7 +319,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
 
       } finally {
-
         publishButton.disabled = false;
         publishButton.textContent = "Publish";
       }
@@ -390,9 +330,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =================================
 
   document.addEventListener("click", async function (event) {
-
     const button = event.target.closest(".like-button");
-
     if (!button) return;
 
     const post = button.closest(".post");
@@ -406,9 +344,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const wasLiked =
       localStorage.getItem(likedKey) === "true";
 
-    const countElement =
-      post.querySelector(".like-count");
-
+    const countElement = post.querySelector(".like-count");
     if (!countElement) return;
 
     const currentCount =
@@ -427,41 +363,28 @@ document.addEventListener("DOMContentLoaded", async function () {
       .eq("id", postId);
 
     if (error) {
-
       console.error("Like error:", error);
       alert("Could not save your like.");
-
     } else {
-
       if (wasLiked) {
         localStorage.removeItem(likedKey);
       } else {
         localStorage.setItem(likedKey, "true");
       }
 
-      // Update every copy of the post
-
       document.querySelectorAll(".post").forEach(function (item) {
-
         if (item.dataset.postId !== postId) return;
 
-        const likeButton =
-          item.querySelector(".like-button");
-
-        const likeCount =
-          item.querySelector(".like-count");
+        const likeButton = item.querySelector(".like-button");
+        const likeCount = item.querySelector(".like-count");
 
         if (likeCount) {
           likeCount.textContent =
-            newCount +
-            (newCount === 1 ? " like" : " likes");
+            newCount + (newCount === 1 ? " like" : " likes");
         }
 
         if (likeButton) {
-
-          likeButton.textContent =
-            wasLiked ? "♡" : "♥";
-
+          likeButton.textContent = wasLiked ? "♡" : "♥";
           likeButton.classList.toggle("liked", !wasLiked);
         }
       });
@@ -475,7 +398,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =================================
 
   document.addEventListener("click", function (event) {
-
     const button = event.target.closest(
       '.post-actions button[aria-label="Comment"]'
     );
@@ -488,22 +410,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     let comments = post.querySelector(".post-comments");
 
     if (!comments) {
-
       comments = document.createElement("div");
       comments.className = "post-comments";
-
       post.appendChild(comments);
     }
 
     const comment = prompt("Write your comment:");
 
     if (comment && comment.trim()) {
-
       const newComment = document.createElement("p");
-
-      newComment.textContent =
-        "@marxq: " + comment.trim();
-
+      newComment.textContent = "@marxq: " + comment.trim();
       comments.appendChild(newComment);
     }
   });
@@ -513,7 +429,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =================================
 
   document.addEventListener("click", function (event) {
-
     const button = event.target.closest(
       '.post-actions button[aria-label="Share"]'
     );
@@ -530,15 +445,12 @@ document.addEventListener("DOMContentLoaded", async function () {
       : "Check out this post on MARXQ!";
 
     if (navigator.share) {
-
       navigator.share({
         title: "MARXQ post",
         text: shareText,
         url: window.location.href
       }).catch(function () {});
-
     } else {
-
       prompt(
         "Copy this post message:",
         shareText + " " + window.location.href
@@ -550,15 +462,11 @@ document.addEventListener("DOMContentLoaded", async function () {
   // 12. EDIT PROFILE BIO
   // =================================
 
-  const editButton =
-    document.getElementById("edit-profile");
+  const editButton = document.getElementById("edit-profile");
 
   if (editButton) {
-
     editButton.addEventListener("click", function () {
-
       const bio = document.querySelector(".profile-bio p");
-
       if (!bio) return;
 
       const newBio = prompt(
@@ -567,9 +475,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       );
 
       if (newBio !== null && newBio.trim() !== "") {
-
         bio.textContent = newBio.trim();
-
         alert("Profile updated!");
       }
     });
@@ -580,7 +486,6 @@ document.addEventListener("DOMContentLoaded", async function () {
   // =================================
 
   showPage("home");
-
   await loadPosts();
 
 });
