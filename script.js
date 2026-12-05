@@ -124,7 +124,12 @@ document.getElementById("publish-post").addEventListener("click", function () {
     }
 
     document.querySelector(".feed").prepend(post);
+const profileGrid = document.getElementById("my-posts-grid");
 
+if (profileGrid) {
+  const profilePost = post.cloneNode(true);
+  profileGrid.prepend(profilePost);
+}
     document.getElementById("post-caption").value = "";
     imageInput.value = "";
 
