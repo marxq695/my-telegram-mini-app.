@@ -108,7 +108,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     count.textContent = likes + (likes === 1 ? " like" : " likes");
   });
+// Comment buttons
+document.addEventListener("click", function (event) {
+  const button = event.target.closest(
+    '.post-actions button[aria-label="Comment"]'
+  );
 
+  if (!button) return;
+
+  const post = button.closest(".post");
+  if (!post) return;
+
+  let comments = post.querySelector(".post-comments");
+
+  if (!comments) {
+    comments = document.createElement("div");
+    comments.className = "post-comments";
+    post.appendChild(comments);
+  }
+
+  const comment = prompt("Write your comment:");
+
+  if (comment && comment.trim()) {
+    const newComment = document.createElement("p");
+    newComment.textContent = "@marxq: " + comment.trim();
+    comments.appendChild(newComment);
+  }
+});
   // Publish posts
   const publishButton = document.getElementById("publish-post");
 
