@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +17,8 @@
   </header>
 
   <main>
+
+    <!-- HOME PAGE -->
     <section class="stories-section">
       <h2>Stories</h2>
       <div class="stories">
@@ -89,122 +90,90 @@
         <p class="comments">View all comments</p>
       </article>
     </section>
+
+    <!-- SEARCH PAGE -->
+    <section id="search-page" class="search-page" hidden>
+      <h2>Search</h2>
+      <input type="text" id="user-search" placeholder="Search people...">
+      <div id="search-results">
+        <p>Search for people on MARXQ.</p>
+      </div>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="profile-page" hidden>
+      <div class="profile-header">
+        <div class="profile-picture">M</div>
+        <h2>@marxq</h2>
+        <p>MARXQ Official Profile</p>
+        <button id="edit-profile">Edit Profile</button>
+      </div>
+
+      <div class="profile-stats">
+        <div><strong id="post-count">0</strong><span>Posts</span></div>
+        <div><strong>0</strong><span>Followers</span></div>
+        <div><strong>0</strong><span>Following</span></div>
+      </div>
+
+      <div class="profile-bio">
+        <p>Welcome to my MARXQ profile ✨</p>
+      </div>
+
+      <div class="profile-posts">
+        <h3>My Posts</h3>
+        <div id="my-posts-grid"></div>
+      </div>
+    </section>
+
+    <!-- CREATE PAGE -->
+    <section id="create-page" hidden>
+      <h2>Create a post</h2>
+
+      <textarea id="post-caption" placeholder="Write something..."></textarea>
+
+      <p>Select a photo:</p>
+
+      <input type="file" id="post-image" accept="image/*">
+
+      <button id="publish-post">Publish</button>
+    </section>
+
+    <!-- VIDEO PAGE -->
+    <section id="video-page" hidden>
+      <h2>MARXQ Videos</h2>
+
+      <div class="video-card">
+        <video controls playsinline>
+          <source src="" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <p>@marxq</p>
+        <p>Welcome to MARXQ Videos 🎬</p>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline>
+          <source src="" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <p>@marxq</p>
+        <p>More videos coming soon!</p>
+      </div>
+    </section>
+
   </main>
-  <section id="search-page" class="search-page" hidden>
-  <h2>Search</h2>
 
-  <input
-    type="text"
-    id="user-search"
-    placeholder="Search people..."
-  >
-
-  <div id="search-results">
-    <p>Search for people on MARXQ.</p>
-  </div>
-  </section>
-<section id="profile-page" hidden>
-
-  <div class="profile-header">
-    <div class="profile-picture">
-      M
-    </div>
-
-    <h2>@marxq</h2>
-    <p>MARXQ Official Profile</p>
-
-    <button id="edit-profile">Edit Profile</button>
-  </div>
-
-  <div class="profile-stats">
-    <div><strong id="post-count">0</strong><span>Posts</span></div>
-    <div><strong>0</strong><span>Followers</span></div>
-    <div><strong>0</strong><span>Following</span></div>
-  </div>
-
-  <div class="profile-bio">
-    <p>Welcome to my MARXQ profile ✨</p>
-  </div>
-
-<div class="profile-posts">
-  <h3>My Posts</h3>
-  <div id="my-posts-grid"></div>
-</div>
-
-</section>
-  <div class="profile-header">
-    <div class="avatar">M</div>
-    <h2>marxq</h2>
-    <p>Welcome to your MARXQ profile!</p>
-  </div>
-
-  <div class="profile-stats">
-    <p><strong>0</strong> Posts</p>
-    <p><strong>0</strong> Followers</p>
-    <p><strong>0</strong> Following</p>
-  </div>
-
-  <p>Your posts will appear here.</p>
-</section>
-  
-<section id="create-page" hidden>
-  <h2>Create a post</h2>
-
-  <textarea
-    id="post-caption"
-    placeholder="Write something..."
-  ></textarea>
-
-  <p>Select a photo:</p>
-
-  <input
-    type="file"
-    id="post-image"
-    accept="image/*"
-  >
-
-  <button id="publish-post">Publish</button>
-</section>
-<section id="video-page" hidden>
-  <h2>MARXQ Videos</h2>
-
-  <div class="video-card">
-    <video controls playsinline>
-      <source src="" type="video/mp4">
-      Your browser does not support video.
-    </video>
-    <p>@marxq</p>
-    <p>Welcome to MARXQ Videos 🎬</p>
-  </div>
-
-  <div class="video-card">
-    <video controls playsinline>
-      <source src="" type="video/mp4">
-      Your browser does not support video.
-    </video>
-    <p>@marxq</p>
-    <p>More videos coming soon!</p>
-  </div>
-</section>
+  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button aria-label="Home">⌂</button>
     <button id="search-nav" aria-label="Search">⌕</button>
     <button id="create-nav" aria-label="Create post">＋</button>
     <button aria-label="Reels">▷</button>
     <button id="profile-nav" aria-label="Profile">◉</button>
+  </nav>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="script.js"></script>
 
 </body>
 </html>
-<section id="create-page" hidden>
-  <h2>Create a post</h2>
-
-  <textarea id="post-caption" placeholder="Write something..."></textarea>
-
-  <p>Select a photo:</p>
-  <input type="file" id="post-image" accept="image/*">
-
-  <button id="publish-post">Publish</button>
-</section>
