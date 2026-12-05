@@ -135,6 +135,7 @@ document.addEventListener("click", function (event) {
     comments.appendChild(newComment);
   }
 });
+
   // Publish posts
   const publishButton = document.getElementById("publish-post");
 
@@ -145,23 +146,33 @@ document.addEventListener("click", function (event) {
       const file = imageInput.files[0];
 
       if (!caption && !file) {
-        alert("Please write something or select a photo.");
+        alert("Please write something or select a photo or video.");
         return;
       }
 
-      function addPost(imageURL) {
-        const post = document.createElement("div");
+      function addPost(mediaURL) {
+        const post = document.createElement("article");
         post.className = "post";
 
         const username = document.createElement("h3");
         username.textContent = "@marxq";
         post.appendChild(username);
 
-        if (imageURL) {
-          const image = document.createElement("img");
-          image.src = imageURL;
-          image.style.width = "100%";
-          post.appendChild(image);
+        if (mediaURL && file) {
+          let media;
+
+          if (file.type.startsWith("video/")) {
+            media = document.createElement("video");
+            media.controls = true;
+            media.playsInline = true;
+          } else {
+            media = document.createElement("img");
+            media.alt = "MARXQ post";
+          }
+
+          media.src = mediaURL;
+          media.style.width = "100%";
+          post.appendChild(media);
         }
 
         if (caption) {
@@ -169,6 +180,21 @@ document.addEventListener("click", function (event) {
           text.textContent = caption;
           post.appendChild(text);
         }
+
+        const actions = document.createElement("div");
+        actions.className = "post-actions";
+
+        actions.innerHTML = `
+          <button class="like-button" aria-label="Like post">♡</button>
+          <button aria-label="Comment">♧</button>
+          <button aria-label="Share">➤</button>
+        `;
+
+        post.appendChild(actions);
+
+        const likes = document.createElement("p");
+        likes.innerHTML = '<strong class="like-count">0 likes</strong>';
+        post.appendChild(likes);
 
         document.querySelector(".feed").prepend(post);
 
@@ -204,6 +230,37 @@ document.addEventListener("click", function (event) {
       }
     });
   }
+
+  // Share posts
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest(
+      '.post-actions button[aria-label="Share"]'
+    );
+
+    if (!button) return;
+
+    const post = button.closest(".post");
+    if (!post) return;
+
+    const caption = post.querySelector("p");
+    const shareText = caption
+      ? caption.textContent
+      : "Check out this post on MARXQ!";
+
+    if (navigator.share) {
+      navigator.share({
+        title: "MARXQ post",
+        text: shareText,
+        url: window.location.href
+      }).catch(function () {});
+    } else {
+      prompt(
+        "Copy this post message to share:",
+        shareText + " " + window.location.href
+      );
+    }
+  });
+
 
   // Edit profile bio
   const editButton = document.getElementById("edit-profile");
