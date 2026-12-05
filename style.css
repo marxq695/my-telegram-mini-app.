@@ -321,3 +321,7 @@ button {
 .profile-posts {
   padding: 15px 5px;
 }
+/* Keep inactive pages completely hidden */
+[hidden] {
+  display: none !important;
+}
